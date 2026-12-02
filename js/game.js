@@ -977,7 +977,7 @@
     save(slot = 'main') { try { localStorage.setItem('kingdom_save_' + slot, this.serialize()); localStorage.setItem('kingdom_save_meta_' + slot, JSON.stringify({ year: this.state.year, name: this.player().name, ruler: this.fullName(this.ruler()), when: Date.now() })); return true; } catch (e) { return false; } }
     static saveMeta(slot = 'main') { try { return JSON.parse(localStorage.getItem('kingdom_save_meta_' + slot)); } catch (e) { return null; } }
     load(slot = 'main') {
-      const raw = localStorage.getItem('kingdom_save_' + slot); if (!raw) return false;
+      let raw = null; try { raw = localStorage.getItem('kingdom_save_' + slot); } catch (e) { return false; } if (!raw) return false;
       this.state = JSON.parse(raw);
       this.world = G.generateWorld(this.state.seed);
       return true;
